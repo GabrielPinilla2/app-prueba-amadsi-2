@@ -5,10 +5,7 @@ FROM docker.io/library/python:3.12-alpine
 WORKDIR /app
 COPY app.py .
 
-# Se ejecuta con un usuario sin privilegios.
-RUN adduser -D -H appuser
-USER appuser
-
-ENV PYTHONUNBUFFERED=1 PORT=8000
-EXPOSE 8000
+# Escucha en el puerto 80, el declarado en la solicitud.
+ENV PYTHONUNBUFFERED=1 PORT=80
+EXPOSE 80
 CMD ["python", "app.py"]

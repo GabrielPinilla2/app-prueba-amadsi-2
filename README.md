@@ -4,7 +4,7 @@ Servidor web mínimo en Python (solo biblioteca estándar) para probar el flujo 
 en AMADSI. Muestra una página de confirmación y cuenta las visitas. No usa base de datos ni variables de
 entorno obligatorias.
 
-- Puerto que expone el contenedor: **8000**
+- Puerto que expone el contenedor: **80**
 - Verificación de salud: `/salud` responde `ok`
 - Se construye desde este repositorio con el `Dockerfile` (no requiere imagen publicada).
 
@@ -19,7 +19,7 @@ entorno obligatorias.
 | Imagen de contenedor | (vacío: se construye desde el repositorio) |
 | Tecnologías | Docker |
 | Otras tecnologías | Python |
-| Puerto que expone la aplicación | 8000 |
+| Puerto que expone la aplicación | 80 |
 | Variables de entorno | (vacío) |
 | Requiere base de datos | No |
 | CPU (núcleos) | 0.25 |
@@ -31,7 +31,7 @@ entorno obligatorias.
 ## Probarlo en un equipo con Python, Docker o Podman
 
 ```
-python app.py                      # abrir http://localhost:8000
+python app.py                      # local: PORT=8000, abrir http://localhost:8000
 docker build -t app-prueba-2 .
-docker run --rm -p 8000:8000 app-prueba-2
+docker run --rm -p 8000:80 app-prueba-2
 ```
